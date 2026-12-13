@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80649c"/>
+      <stop offset="100%" stop-color="#b58eaa"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0e9f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Stem -->
+  <path d="M256 290 C256 355 256 392 256 420" stroke="#a6d6b8" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <!-- Leaves -->
+  <path d="M256 390 C210 385 180 352 178 312 C215 316 244 345 256 390 Z" fill="#72a987"/>
+  <path d="M256 390 C302 385 332 352 334 312 C297 316 268 345 256 390 Z" fill="#8bc2a0"/>
+  <!-- Tulip petals -->
+  <path d="M256 105 C215 162 204 235 256 298 C308 235 297 162 256 105 Z" fill="url(#petal)"/>
+  <path d="M168 152 C164 230 198 294 256 300 C235 235 206 185 168 152 Z" fill="#f7f2fa"/>
+  <path d="M344 152 C348 230 314 294 256 300 C277 235 306 185 344 152 Z" fill="#f7f2fa"/>
+  <!-- Sparkles -->
+  <path d="M372 104 L380 124 L400 132 L380 140 L372 160 L364 140 L344 132 L364 124 Z" fill="#ffffff" opacity="0.92"/>
+  <circle cx="148" cy="122" r="9" fill="#ffffff" opacity="0.82"/>
+</svg>

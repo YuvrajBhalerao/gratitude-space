@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Gratitude Space</title>
+  <meta name="description" content="A calm daily gratitude practice, personal list journal, streak tracker, and inspiration space saved privately in your browser.">
+  <meta name="theme-color" content="#80649c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gratitude Space">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🌷</div>
+        <div>
+          <h1>The Gratitude Space</h1>
+          <div class="muted brand-tagline">A little gratitude, a beautiful life.</div>
+        </div>
+      </div>
+      <div id="today-label" class="muted"></div>
+    </header>
+
+    <div class="layout">
+      <nav class="nav" aria-label="Primary navigation">
+        <button type="button" class="active" data-page="home" aria-current="page">☀️ My sanctuary</button>
+        <button type="button" data-page="practice">🌸 Daily practice</button>
+        <button type="button" data-page="journal">📖 My journal</button>
+        <button type="button" data-page="calendar">🗓️ My calendar</button>
+        <div class="card nav-reminder">
+          <b>A gentle reminder</b>
+          <p class="muted">Notice the good that is already around you. ✨</p>
+        </div>
+      </nav>
+
+      <main>
+        <section id="home">
+          <div class="hero">
+            <div class="eyebrow">YOUR DAILY REMINDER</div>
+            <h2>Today is a gift. 🎁</h2>
+            <div>Take a moment. Breathe. Appreciate how far you've come.</div>
+            <button type="button" class="btn" data-nav-target="practice">Begin today's gratitude →</button>
+          </div>
+
+          <div class="stats">
+            <div class="card">
+              <div class="muted">Current streak 🔥</div>
+              <div class="stat" id="streak">0</div>
+              <small class="muted">consecutive days</small>
+            </div>
+            <div class="card">
+              <div class="muted">Best streak 🏆</div>
+              <div class="stat" id="best">0</div>
+              <small class="muted">days in a row</small>
+            </div>
+            <div class="card">
+              <div class="muted">Days practised 🌱</div>
+              <div class="stat" id="total">0</div>
+              <small class="muted">days of gratitude</small>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="row">
+                <b>Your gratitude journey</b>
+                <button type="button" class="btn soft" data-nav-target="calendar">Full calendar</button>
+              </div>
+              <div id="mini-calendar" class="mini-calendar-wrap"></div>
+            </div>
+
+            <div class="card">
+              <b>Words to live by ✨</b>
+              <div class="quote">
+                <small id="quote-source"></small>
+                <blockquote id="quote"></blockquote>
+                <small id="quote-note"></small>
+              </div>
+              <div class="row quote-actions">
+                <button type="button" class="btn soft" id="next-quote">Another reflection ↗</button>
+                <button type="button" class="btn outline" data-nav-target="quotes">Quote collection</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="practice" class="hidden">
+          <div class="eyebrow muted">YOUR FIVE-MINUTE RITUAL</div>
+          <h2>Daily gratitude practice 🌸</h2>
+          <p class="muted">One exercise. One moment. A little more appreciation.</p>
+
+          <div class="card">
+            <div class="row">
+              <span class="tag" id="category"></span>
+              <small class="muted">⏱ 5 minutes or less</small>
+            </div>
+            <h3 id="exercise-title"></h3>
+            <p class="muted" id="exercise-desc"></p>
+            <div class="prompt">
+              <b>Your gratitude prompt</b>
+              <div id="exercise-prompt" class="exercise-prompt-body"></div>
+            </div>
+            <label for="practice-answer">Write what you are grateful for today</label>
+            <textarea id="practice-answer" placeholder="I am truly grateful for..."></textarea>
+            <div class="row practice-actions">
+              <small class="muted">Saved in this browser.</small>
+              <button type="button" class="btn primary" id="complete">Complete today's practice ✓</button>
+            </div>
+            <div id="practice-feedback" class="feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <b>A gentle reminder 💜</b>
+            <p class="muted">You don't have to pretend everything is perfect. Gratitude is about noticing and appreciating what is meaningful to you.</p>
+          </div>
+        </section>
+
+        <section id="journal" class="hidden">
+          <div class="eyebrow muted">YOUR PERSONAL COLLECTION</div>
+          <h2>My gratitude journal 📖</h2>
+          <p class="muted">Your memories, reflections and little moments of appreciation — all in one place.</p>
+
+          <div class="card">
+            <div class="row">
+              <b id="editor-heading">Create a gratitude topic</b>
+              <small id="journal-date" class="muted"></small>
+            </div>
+            <label for="journal-title">Topic / title</label>
+            <input id="journal-title" class="journal-title-input" placeholder="e.g. Things I am grateful for today...">
+            <div class="row points-header">
+              <b>My gratitude points</b>
+              <small class="muted">Add as many as you like</small>
+            </div>
+            <div id="gratitude-points" class="points-list"></div>
+            <button type="button" class="btn soft add-point-btn" id="add-point">＋ Add another point</button>
+            <div class="row editor-actions">
+              <button type="button" class="btn outline" id="cancel-edit" style="display:none">Cancel edit</button>
+              <button type="button" class="btn primary" id="save-entry">Save gratitude list ✨</button>
+            </div>
+            <div id="journal-feedback" class="feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="row entries-header">
+            <div>
+              <b>Your gratitude lists</b>
+              <div class="muted entry-count-label" id="entry-count">0 topics</div>
+            </div>
+            <button type="button" class="btn primary" id="new-entry">＋ New topic</button>
+          </div>
+
+          <div class="toolbar">
+            <input id="journal-search" type="search" aria-label="Search journal entries" placeholder="Search titles or journal text...">
+            <select id="journal-filter" aria-label="Filter entries by date">
+              <option value="all">All entries</option>
+              <option value="month">This month</option>
+              <option value="year">This year</option>
+            </select>
+            <select id="journal-sort" aria-label="Sort entries">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+
+          <div class="muted journal-hint">Create a topic above, then add a separate point for every blessing you want to remember.</div>
+          <div id="entries"></div>
+          <div id="no-results" class="card muted hidden">No journal entries match that search. Try another word or date filter.</div>
+        </section>
+
+        <section id="calendar" class="hidden">
+          <div class="eyebrow muted">CONSISTENCY OVER PERFECTION</div>
+          <h2>Your gratitude calendar 🗓️</h2>
+          <p class="muted">Every green day is a day you showed up for yourself.</p>
+
+          <div class="card">
+            <div class="row calendar-nav">
+              <button type="button" class="btn outline" id="prev" aria-label="Previous month">←</button>
+              <b id="month-title"></b>
+              <button type="button" class="btn outline" id="next" aria-label="Next month">→</button>
+            </div>
+            <div id="full-calendar"></div>
+            <p class="muted calendar-legend">🟢 Practised gratitude　 🟣 Today　 ○ Not completed</p>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <small class="muted">This month's practice</small>
+              <div class="stat" id="month-count">0</div>
+              <small class="muted">completed days</small>
+            </div>
+            <div class="card">
+              <small class="muted">Overall consistency</small>
+              <div class="stat" id="consistency">0%</div>
+              <small class="muted">since your first practice</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="quotes" class="hidden">
+          <div class="eyebrow muted">A LITTLE INSPIRATION FOR EVERY DAY</div>
+          <div class="row quotes-header">
+            <div>
+              <h2>Gratitude &amp; inspiration ✨</h2>
+              <p class="muted">A collection inspired by the themes in Rhonda Byrne's books, with brief excerpts and original reflections.</p>
+            </div>
+            <button type="button" class="btn soft" data-nav-target="home">← Back to sanctuary</button>
+          </div>
+          <div class="quote-list" id="quote-library"></div>
+          <p class="muted quotes-footnote">Original reflections are paraphrases inspired by the books, not quotations. Short excerpts are attributed to their respective sources.</p>
+        </section>
+
+        <footer class="footer">Made with gratitude, for a beautiful life. 💜</footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="reader" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="modal">
+      <div class="row">
+        <div>
+          <small class="muted">YOUR JOURNAL MEMORY</small>
+          <h2 id="reader-title" class="reader-heading"></h2>
+        </div>
+        <button type="button" class="btn outline" id="close-reader" aria-label="Close journal reader">✕ Close</button>
+      </div>
+      <small class="muted" id="reader-date"></small>
+      <ul id="reader-body" class="reader-list"></ul>
+      <div class="row modal-actions">
+        <button type="button" class="btn soft" id="reader-edit">Edit entry</button>
+        <button type="button" class="btn outline" id="reader-delete">Delete entry</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
